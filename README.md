@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔖 Smart Bookmark App
 
-## Getting Started
+A simple real-time bookmark manager built with **Next.js (App Router)** and **Supabase**.  
+Users can sign in using Google, save personal bookmarks, and see updates instantly across tabs.
 
-First, run the development server:
+---
 
-```bash
+## ✨ Features
+
+- 🔐 Google OAuth Login (No email/password)
+- ➕ Add bookmarks (URL + Title)
+- 🔒 Bookmarks are private per user
+- ⚡ Realtime sync across tabs (no refresh)
+- ❌ Delete own bookmarks
+- ☁️ Deployed on Vercel
+
+---
+
+## 🛠 Tech Stack
+
+- Frontend: Next.js (App Router), React
+- Backend: Supabase (Auth, Database, Realtime)
+- Database: PostgreSQL (Supabase)
+- Styling: Tailwind CSS
+- Deployment: Vercel
+
+---
+
+## ⚙️ Setup Instructions
+
+### Clone Repo
+
+\`\`\`bash
+git clone https://github.com/imtushrpwar/smart-bookmark.git
+cd smart-bookmark
+npm install
+\`\`\`
+
+---
+
+### Environment Variables
+
+Create .env.local
+
+\`\`\`env
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_anon_key
+\`\`\`
+
+---
+
+### Run Locally
+
+\`\`\`bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+\`\`\`
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Problems Faced & Solutions
 
-## Learn More
+**Google OAuth redirect loop**  
+- Cause: Session cookie was not persisted after OAuth login  
+- Fix: Implemented createServerClient in /auth/callback to correctly store session cookies  
 
-To learn more about Next.js, take a look at the following resources:
+**/auth/callback returned 404**  
+- Cause: Incorrect file name (routes.js instead of route.js) in Next.js App Router  
+- Fix: Renamed file to route.js inside app/auth/callback/  
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Invalid Supabase URL error**  
+- Cause: Environment variables were not loaded properly  
+- Fix: Corrected .env.local and restarted development server  
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Next.js layout runtime error**  
+- Cause: Missing required html and body tags in root layout  
+- Fix: Implemented proper app/layout.js structure  
 
-## Deploy on Vercel
+**RLS blocking data access**  
+- Cause: Missing Row Level Security policies in Supabase  
+- Fix: Added secure policies so users can access only their own bookmarks   
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 Author
+
+Tushar Pawar
+
+---
